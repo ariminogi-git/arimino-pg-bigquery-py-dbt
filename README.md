@@ -1,5 +1,39 @@
 \# Projet Data Engineering — Pipeline PostgreSQL vers BigQuery avec Python et dbt
 
+## 0. Démonstration du pipeline d'ingestion
+
+Cette section présente les principales étapes de l'ingestion des données depuis PostgreSQL vers Google BigQuery.
+
+### 0.1. Sources de données — PostgreSQL
+
+La base PostgreSQL `ECOMMERCE_DB` contient sept tables métier utilisées comme sources du pipeline.
+
+La capture ci-dessous présente les tables sources et leur structure.
+
+![Sources de données PostgreSQL](screenshots/01_postgresql_source.png)
+
+### 0.2. Ingestion des données avec Python
+
+Le script Python assure l'extraction des données depuis PostgreSQL et leur chargement dans BigQuery.
+
+L'ingestion est organisée par table et utilise un chargement par lots (*batch loading*) afin de faciliter le transfert des données.
+
+Commande d'exécution :
+
+```bash
+python -m src.ingest
+```
+
+![Exécution du pipeline Python](screenshots/02_python_ingestion.png)
+
+### 0.3. Zone Bronze — Google BigQuery
+
+Les données extraites sont chargées dans le dataset `bronze` de BigQuery sous forme de tables brutes (`raw_*`).
+
+Cette couche conserve les données issues des systèmes sources avant leur nettoyage et leur transformation avec dbt.
+
+![Tables Bronze dans BigQuery](screenshots/03_bigquery_bronze.png)
+
 
 
 \## 1\\. Présentation du projet
@@ -1583,4 +1617,6 @@ L'architecture mise en place vise à fournir des données fiables aux outils dé
 
 
 \*\*Le résultat attendu est une plateforme analytique documentée, testée et reproductible, reposant sur Python, PostgreSQL, BigQuery, dbt et Looker Studio.\*\*
+
+
 
