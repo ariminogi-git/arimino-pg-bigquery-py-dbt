@@ -1,0 +1,29 @@
+
+version: 2
+
+sources:
+  - name: bronze
+    database: project-folio-arimino-gcp
+    schema: bronze
+
+    tables:
+      - name: CATEGORY
+        identifier: raw_category
+
+      - name: CUSTOMER
+        identifier: raw_customer
+
+      - name: DETAIL_SALE
+        identifier: raw_detail_sale
+
+      - name: PRODUCT
+        identifier: raw_product
+
+      - name: SALE
+        identifier: raw_sale
+
+      - name: SUB_CATEGORY
+        identifier: raw_sub_category
+
+      - name: TYPE_CUSTOMER
+        identifier: raw_type_customer

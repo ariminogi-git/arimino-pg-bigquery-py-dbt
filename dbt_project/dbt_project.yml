@@ -1,0 +1,13 @@
+
+name: pg_bq_medallion
+version: '1.0.0'
+config-version: 2
+
+profile: pg_bq_medallion
+
+model-paths: [models]
+test-paths: [tests]
+
+clean-targets:
+  - target
+  - dbt_packages

@@ -1,0 +1,9 @@
+pandas>=2.2,<3
+SQLAlchemy>=2.0,<3
+psycopg2-binary>=2.9
+google-cloud-bigquery>=3.25
+pyarrow>=17
+python-dotenv>=1.0
+PyYAML>=6
+dbt-core>=1.9,<2
+dbt-bigquery>=1.9,<2

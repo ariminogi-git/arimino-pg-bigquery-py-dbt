@@ -1,0 +1,63 @@
+
+project_id: project-folio-arimino-gcp
+location: EU
+
+source_schema: ECOMMERCE
+bronze_dataset: bronze
+
+chunk_size: 10000
+
+tables:
+  - source_table: category
+    destination_table: category
+    columns:
+      - CD_CATEGORY
+      - LIB_CATEGORY
+
+  - source_table: customer
+    destination_table: customer
+    columns:
+      - CUSTOMER_ID
+      - LAST_NAME
+      - FIRST_NAME
+      - ADDRESS
+      - POSTAL_CODE
+      - CITY
+      - COUNTRY
+      - CD_TYPE_CUSTOMER
+
+  - source_table: detail_sale
+    destination_table: detail_sale
+    columns:
+      - SALE_ID
+      - CD_PRODUCT
+      - QUANTITY_SOLD
+      - SALE_PRICE
+
+  - source_table: product
+    destination_table: product
+    columns:
+      - CD_PRODUCT
+      - LIB_PRODUCT
+      - PRICE_PRODUCT
+      - CD_SUBCATEGORY
+
+  - source_table: sale
+    destination_table: sale
+    columns:
+      - SALE_ID
+      - DT_SALE
+      - CUSTOMER_ID
+
+  - source_table: sub_category
+    destination_table: sub_category
+    columns:
+      - CD_SUBCATEGORY
+      - LIB_SUBCATEGORY
+      - CD_CATEGORY
+
+  - source_table: type_customer
+    destination_table: type_customer
+    columns:
+      - CD_TYPE_CUSTOMER
+      - LIB_TYPE_CUSTOMER

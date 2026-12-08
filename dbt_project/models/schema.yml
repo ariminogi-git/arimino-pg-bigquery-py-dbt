@@ -1,0 +1,38 @@
+
+version: 2
+
+models:
+  - name: stg_category_deduplicated
+    columns:
+      - name: CD_CATEGORY
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_customer_deduplicated
+    columns:
+      - name: CUSTOMER_ID
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_product_deduplicated
+    columns:
+      - name: CD_PRODUCT
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_sub_category_deduplicated
+    columns:
+      - name: CD_SUBCATEGORY
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_type_customer_deduplicated
+    columns:
+      - name: CD_TYPE_CUSTOMER
+        data_tests:
+          - not_null
+          - unique
